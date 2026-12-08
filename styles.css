@@ -115,3 +115,4 @@ html:lang(ja) .copy-status,html:lang(zh-TW) .copy-status{font-size:1rem}
 @media(max-width:720px){.hero-icon:nth-child(1),.hero-icon:nth-child(6){width:12%}.hero-icon:nth-child(2),.hero-icon:nth-child(5){width:15%}.hero-icon:nth-child(3),.hero-icon:nth-child(4){width:18%}}
 /* 서비스 종료한 게임(2026-12-08): 지난 작품으로 보이되 숨기지 않는다 */
 .game-status{display:flex;align-items:center;gap:10px;margin:20px 0 0;flex-wrap:wrap}.status-ended{font-size:.75rem;font-weight:600;color:#6f6a62;background:#efece4;border:1px solid #e2ddd1;border-radius:20px;padding:4px 11px;line-height:1.5}.game-credit-inline{font-size:.875rem;color:#898077}
+.status-dev{font-size:.75rem;font-weight:600;color:#2f6656;background:#e3f1ea;border:1px solid #cfe5da;border-radius:20px;padding:4px 11px;line-height:1.5}
