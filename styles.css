@@ -105,3 +105,11 @@ html:lang(ja) .copy-status,html:lang(zh-TW) .copy-status{font-size:1rem}
   .quest-badge{font-size:.75rem}.copy-status{font-size:.7rem}
 }
 @media(prefers-reduced-motion:reduce){.contact-card:has(a:hover) .mail-illustration img{transform:none}}
+/* 이번 생은 강호 (2026-12-08): 게임 여섯 — 큰 칸 둘 + 작은 칸 넷, 위쪽 아이콘 여섯 */
+@media(min-width:721px){.games-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.game-card{grid-column:span 3}.game-card:nth-child(-n+2){grid-column:span 6}}
+@media(min-width:721px) and (max-width:1000px){.game-card{grid-column:span 6}}
+.gangho-visual{object-fit:cover;object-position:left center;background:#c9ccd0}
+@media(max-width:720px){.game-card .gangho-visual,.game-card:nth-child(-n+2) .gangho-visual{aspect-ratio:1024/500}}
+.hero-icon:nth-child(1){transform:rotate(-12deg) translateY(12px);width:108px}.hero-icon:nth-child(2){transform:rotate(-7deg) translateY(0);width:132px}.hero-icon:nth-child(3){transform:rotate(-2deg) translateY(-10px);width:160px}.hero-icon:nth-child(4){transform:rotate(3deg) translateY(-10px);width:160px}.hero-icon:nth-child(5){transform:rotate(8deg) translateY(0);width:132px}.hero-icon:nth-child(6){transform:rotate(13deg) translateY(12px);width:108px}.hero-icon:hover{transform:translateY(-16px) rotate(0)}
+@media(max-width:1000px){.hero-icon:nth-child(1),.hero-icon:nth-child(6){width:88px}.hero-icon:nth-child(2),.hero-icon:nth-child(5){width:108px}.hero-icon:nth-child(3),.hero-icon:nth-child(4){width:130px}}
+@media(max-width:720px){.hero-icon:nth-child(1),.hero-icon:nth-child(6){width:12%}.hero-icon:nth-child(2),.hero-icon:nth-child(5){width:15%}.hero-icon:nth-child(3),.hero-icon:nth-child(4){width:18%}}
