@@ -1,0 +1,141 @@
+// 용사 사무소 모험가 게시판 보안 규칙.
+// Firebase 콘솔 > Firestore Database > 규칙 에 이 내용을 그대로 붙여넣고 게시하세요.
+// 운영자 지정: 콘솔에서 admins 컬렉션에 문서 ID를 운영자의 「내 계정 번호」로 하여 빈 문서를 만듭니다.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isAdmin() { return signedIn() && exists(/databases/$(db)/documents/admins/$(uid())); }
+    function notBanned() { return !exists(/databases/$(db)/documents/banned/$(uid())); }
+    function me() { return get(/databases/$(db)/documents/users/$(uid())).data; }
+    function meAfter() { return getAfter(/databases/$(db)/documents/users/$(uid())).data; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function isCategory(cat) { return cat in ['notice', 'free', 'guide', 'question', 'bug', 'show']; }
+    // 연속 작성 제한: 같은 묶음에서 내 프로필의 마지막 작성 시각을 지금으로 갱신해야 하고, 이전 시각과 간격이 있어야 합니다.
+    function cooled(field, seconds) {
+      return meAfter()[field] == request.time
+        && (!(field in me()) || me()[field] < request.time - duration.value(seconds, 's'));
+    }
+
+    match /admins/{id} { allow get: if signedIn() && id == uid(); }
+
+    match /banned/{id} {
+      allow get: if signedIn() && (id == uid() || isAdmin());
+      allow list, write: if isAdmin();
+    }
+
+    // 모험가 이름. 한 번 정하면 바꿀 수 없고, nicks 로 중복을 막습니다.
+    match /nicks/{key} {
+      allow get: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == uid()
+        && !exists(/databases/$(db)/documents/users/$(uid()))
+        && meAfter().nickKey == key;
+    }
+    match /users/{id} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if signedIn() && id == uid()
+        && request.resource.data.keys().hasOnly(['nick', 'nickKey', 'createdAt'])
+        && request.resource.data.nick is string && request.resource.data.nick.matches('^\\S{2,12}$')
+        && request.resource.data.nickKey == request.resource.data.nick.lower()
+        && request.resource.data.createdAt == request.time
+        && (isAdmin() || !request.resource.data.nickKey.matches('.*(admin|staff|playt|operator|운영|관리자|매니저).*'))
+        && getAfter(/databases/$(db)/documents/nicks/$(request.resource.data.nickKey)).data.uid == uid();
+      allow update: if signedIn() && id == uid()
+        && changed().hasOnly(['lastPostAt', 'lastCommentAt'])
+        && (!('lastPostAt' in changed()) || request.resource.data.lastPostAt == request.time)
+        && (!('lastCommentAt' in changed()) || request.resource.data.lastCommentAt == request.time);
+    }
+
+    match /posts/{pid} {
+      function validText() {
+        return request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 80
+          && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 5000
+          && isCategory(request.resource.data.cat);
+      }
+      // 없는 글을 열면 권한 오류 대신 「없음」으로 답합니다.
+      allow get: if resource == null || resource.data.hidden == false || isAdmin() || (signedIn() && resource.data.uid == uid());
+      allow list: if resource.data.hidden == false || isAdmin();
+      allow create: if signedIn() && notBanned() && validText()
+        && request.resource.data.keys().hasOnly(['cat', 'title', 'body', 'uid', 'nick', 'staff', 'createdAt', 'updatedAt', 'likes', 'comments', 'hidden', 'pinned', 'imageCount', 'thumb'])
+        && request.resource.data.uid == uid() && request.resource.data.nick == me().nick
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
+        && request.resource.data.likes == 0 && request.resource.data.comments == 0 && request.resource.data.hidden == false
+        && request.resource.data.imageCount is int && request.resource.data.imageCount >= 0 && request.resource.data.imageCount <= 4
+        && request.resource.data.thumb is string && request.resource.data.thumb.size() <= 60000
+        && request.resource.data.staff == isAdmin()
+        && (isAdmin() || (request.resource.data.pinned == false && request.resource.data.cat != 'notice'))
+        && cooled('lastPostAt', 30);
+      allow update: if signedIn() && (
+        // 작성자: 말머리, 제목, 내용만 수정
+        (resource.data.uid == uid() && notBanned() && resource.data.hidden == false && validText()
+          && changed().hasOnly(['cat', 'title', 'body', 'updatedAt']) && request.resource.data.updatedAt == request.time
+          && (isAdmin() || request.resource.data.cat != 'notice'))
+        // 운영자: 수정, 숨김, 고정
+        || (isAdmin() && validText() && changed().hasOnly(['cat', 'title', 'body', 'updatedAt', 'hidden', 'pinned'])
+          && request.resource.data.hidden is bool && request.resource.data.pinned is bool)
+        // 추천: 내 추천 표시를 같은 묶음에서 만들거나 지울 때만 1씩 변경
+        || (notBanned() && changed().hasOnly(['likes']) && (
+          (request.resource.data.likes == resource.data.likes + 1
+            && !exists(/databases/$(db)/documents/posts/$(pid)/likes/$(uid()))
+            && existsAfter(/databases/$(db)/documents/posts/$(pid)/likes/$(uid())))
+          || (request.resource.data.likes == resource.data.likes - 1
+            && exists(/databases/$(db)/documents/posts/$(pid)/likes/$(uid()))
+            && !existsAfter(/databases/$(db)/documents/posts/$(pid)/likes/$(uid())))))
+        // 댓글 수: 같은 묶음에서 새 댓글을 만들 때만 1 증가
+        || (notBanned() && changed().hasOnly(['comments', 'lastCommentId'])
+          && request.resource.data.comments == resource.data.comments + 1
+          && request.resource.data.lastCommentId is string
+          && !exists(/databases/$(db)/documents/posts/$(pid)/comments/$(request.resource.data.lastCommentId))
+          && existsAfter(/databases/$(db)/documents/posts/$(pid)/comments/$(request.resource.data.lastCommentId)))
+      );
+      allow delete: if signedIn() && (resource.data.uid == uid() || isAdmin());
+
+      // 이미지는 브라우저에서 줄인 뒤 글 한 장당 문서 하나로 저장합니다.
+      match /images/{iid} {
+        allow get, list: if true;
+        allow create: if signedIn() && notBanned() && iid.matches('^[0-3]$')
+          && request.resource.data.keys().hasOnly(['data', 'uid']) && request.resource.data.uid == uid()
+          && request.resource.data.data is string && request.resource.data.data.size() <= 950000
+          && !exists(/databases/$(db)/documents/posts/$(pid))
+          && getAfter(/databases/$(db)/documents/posts/$(pid)).data.uid == uid();
+        allow delete: if signedIn() && (resource.data.uid == uid() || isAdmin());
+      }
+
+      match /comments/{cid} {
+        allow get, list: if true;
+        allow create: if signedIn() && notBanned()
+          && request.resource.data.keys().hasOnly(['uid', 'nick', 'staff', 'body', 'createdAt', 'deleted'])
+          && request.resource.data.uid == uid() && request.resource.data.nick == me().nick
+          && request.resource.data.staff == isAdmin() && request.resource.data.deleted == false
+          && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 1000
+          && request.resource.data.createdAt == request.time
+          && getAfter(/databases/$(db)/documents/posts/$(pid)).data.lastCommentId == cid
+          && cooled('lastCommentAt', 5);
+        // 삭제는 내용을 비우고 「삭제된 댓글」로 남깁니다.
+        allow update: if signedIn() && (resource.data.uid == uid() || isAdmin())
+          && changed().hasOnly(['deleted', 'body'])
+          && request.resource.data.deleted == true && request.resource.data.body == '';
+      }
+
+      match /likes/{id} {
+        allow get: if signedIn() && id == uid();
+        allow create: if signedIn() && id == uid()
+          && getAfter(/databases/$(db)/documents/posts/$(pid)).data.likes == get(/databases/$(db)/documents/posts/$(pid)).data.likes + 1;
+        allow delete: if signedIn() && id == uid()
+          && getAfter(/databases/$(db)/documents/posts/$(pid)).data.likes == get(/databases/$(db)/documents/posts/$(pid)).data.likes - 1;
+      }
+    }
+
+    match /reports/{rid} {
+      allow create: if signedIn() && notBanned()
+        && request.resource.data.keys().hasOnly(['postId', 'postTitle', 'commentId', 'targetUid', 'targetNick', 'excerpt', 'reason', 'uid', 'nick', 'createdAt'])
+        && request.resource.data.uid == uid() && request.resource.data.createdAt == request.time
+        && request.resource.data.reason is string && request.resource.data.reason.size() > 0 && request.resource.data.reason.size() <= 300
+        && request.resource.data.excerpt is string && request.resource.data.excerpt.size() <= 200;
+      allow read, delete: if isAdmin();
+    }
+  }
+}

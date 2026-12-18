@@ -1,0 +1,147 @@
+/* Interface text of the adventurer board. Posts themselves stay in the language they were written in. */
+export const copy = {
+  ko: {
+    pageTitle: '모험가 게시판 · 용사 사무소', description: '용사 사무소 모험가들이 이야기를 나누는 게시판입니다.',
+    skip: '본문 바로가기', back: '사무소 게시판으로', languageLabel: '언어 선택', gameName: '용사 사무소', board: '모험가 게시판',
+    cats: { all: '전체', notice: '공지', free: '자유', guide: '공략 · 팁', question: '질문', bug: '버그 · 건의', show: '자랑 · 팬아트' },
+    login: '로그인', loginGoogle: 'Google 계정으로 로그인', logout: '로그아웃', account: '내 정보', myId: '내 계정 번호', copyId: '번호 복사', copied: '복사했어요.',
+    write: '글쓰기', writeNotice: '공지 쓰기', admin: '운영자 메뉴', list: '목록으로', more: '더 보기', empty: '아직 붙은 글이 없어요. 첫 글을 남겨 보세요.', loading: '불러오는 중…',
+    pinned: '고정', staff: '운영자', hiddenTag: '숨김', edited: '수정됨', hasImage: '이미지 있음', likes: '추천', comments: '댓글',
+    title: '제목', body: '내용', category: '말머리', images: '이미지', imagesHint: '최대 4장. 올릴 때 자동으로 크기를 줄입니다.', addImage: '이미지 고르기', removeImage: '이미지 빼기',
+    pinThis: '목록 맨 위에 고정', submit: '게시판에 붙이기', save: '수정 저장', cancel: '취소', editNoImages: '이미지는 수정할 수 없어요. 바꾸려면 글을 새로 써 주세요.',
+    like: '추천', liked: '추천함', report: '신고', edit: '수정', remove: '삭제', hide: '숨기기', unhide: '숨김 해제', pin: '고정', unpin: '고정 해제', banUser: '작성자 차단',
+    commentPlaceholder: '댓글을 남겨 보세요', commentSubmit: '댓글 달기', commentLogin: '댓글을 쓰려면 로그인해 주세요.', commentDeleted: '삭제된 댓글입니다.', noComments: '아직 댓글이 없어요.',
+    nickTitle: '모험가 이름 정하기', nickIntro: '게시판에서 쓸 이름을 정해 주세요. 2~12자, 띄어쓰기 없이. 한 번 정하면 바꿀 수 없어요.', nick: '모험가 이름',
+    agree: '이용 안내를 읽었고 동의합니다.', seeRules: '이용 안내 보기', start: '시작하기',
+    rulesTitle: '게시판 이용 안내', rulesClose: '확인',
+    rules: [
+      '서로 존중하는 말로 이야기해 주세요. 욕설, 비방, 차별 표현은 숨김 처리됩니다.',
+      '도배, 광고, 불법 정보, 음란물, 타인의 개인정보나 저작물을 허락 없이 올리지 마세요.',
+      '계정, 비밀번호, 결제 정보 같은 개인정보는 글에 적지 마세요.',
+      '규칙을 어긴 글과 댓글은 예고 없이 숨기거나 삭제할 수 있고, 반복되면 글쓰기가 제한됩니다.',
+      '게시판 이용을 위해 Google 로그인으로 받은 계정 식별 번호, 모험가 이름, 작성한 글·댓글·이미지를 저장합니다. 이메일 주소는 저장하지 않습니다. 삭제를 원하시면 문의 편지로 알려 주세요.'
+    ],
+    confirmDelete: '이 글을 삭제할까요? 되돌릴 수 없어요.', confirmDeleteComment: '이 댓글을 삭제할까요?', confirmHide: '이 글을 숨길까요? 운영자만 볼 수 있게 됩니다.',
+    reportTitle: '신고하기', reportIntro: '어떤 점이 문제인지 적어 주세요. 운영자가 확인합니다.', reportDone: '신고를 접수했어요. 감사합니다.',
+    banTitle: '작성자 차단', banIntro: '차단하면 이 사용자는 글과 댓글을 쓸 수 없습니다. 사유를 적어 주세요.', banDone: '차단했어요.', reason: '사유', ok: '확인',
+    posted: '글을 붙였어요.', saved: '수정했어요.', deleted: '삭제했어요.', done: '처리했어요.',
+    adminReports: '신고 목록', adminHidden: '숨긴 글', adminBanned: '차단한 사용자', noReports: '처리할 신고가 없어요.', noHidden: '숨긴 글이 없어요.', noBanned: '차단한 사용자가 없어요.',
+    reportBy: '신고자', target: '대상', openPost: '글 보기', closeReport: '처리 완료', unban: '차단 해제',
+    notFound: '글을 찾을 수 없어요. 삭제되었거나 숨겨진 글입니다.', offTitle: '모험가 게시판 준비 중', offBody: '게시판을 열 준비를 하고 있어요. 소식은 사무소 게시판 공지로 알려 드리겠습니다.',
+    demo: '미리보기 모드: 이 글들은 이 브라우저에만 저장되는 예시입니다.', demoAdmin: '운영자로 보기', demoReset: '예시 초기화', bannedNote: '글쓰기가 제한된 계정입니다. 문의는 사무소 게시판의 문의 편지를 이용해 주세요.',
+    errors: {
+      login: '로그인이 필요해요.', 'nick-needed': '먼저 모험가 이름을 정해 주세요.', banned: '글쓰기가 제한된 계정입니다.', denied: '권한이 없거나, 너무 빨리 이어서 썼어요. 잠시 뒤 다시 해 주세요.',
+      network: '연결에 문제가 있어요. 잠시 뒤 다시 해 주세요.', popup: '로그인 창이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요.',
+      'nick-format': '이름은 띄어쓰기 없이 2~12자로 적어 주세요.', 'nick-reserved': '운영자로 오해할 수 있는 이름은 쓸 수 없어요.', 'nick-taken': '이미 쓰이고 있는 이름이에요.',
+      'image-type': 'JPG, PNG, WebP, GIF 이미지만 올릴 수 있어요.', 'image-size': '이미지가 너무 커요. 더 작은 이미지를 골라 주세요.', 'image-count': '이미지는 4장까지 올릴 수 있어요.', empty: '제목과 내용을 적어 주세요.'
+    }
+  },
+  en: {
+    pageTitle: 'Adventurer Board · HeroAgency', description: 'The board where HeroAgency adventurers talk.',
+    skip: 'Skip to content', back: 'Back to the agency board', languageLabel: 'Choose language', gameName: 'HeroAgency', board: 'Adventurer Board',
+    cats: { all: 'All', notice: 'Notice', free: 'Chat', guide: 'Guides', question: 'Questions', bug: 'Bugs & ideas', show: 'Show & fan art' },
+    login: 'Sign in', loginGoogle: 'Sign in with Google', logout: 'Sign out', account: 'My account', myId: 'My account number', copyId: 'Copy number', copied: 'Copied.',
+    write: 'Write', writeNotice: 'Write a notice', admin: 'Staff menu', list: 'Back to list', more: 'Show more', empty: 'Nothing is pinned here yet. Write the first post.', loading: 'Loading…',
+    pinned: 'Pinned', staff: 'Staff', hiddenTag: 'Hidden', edited: 'edited', hasImage: 'Has images', likes: 'Likes', comments: 'Comments',
+    title: 'Title', body: 'Text', category: 'Category', images: 'Images', imagesHint: 'Up to 4. They are shrunk automatically when added.', addImage: 'Choose images', removeImage: 'Remove image',
+    pinThis: 'Pin to the top of the list', submit: 'Pin to the board', save: 'Save changes', cancel: 'Cancel', editNoImages: 'Images cannot be changed. Write a new post to change them.',
+    like: 'Like', liked: 'Liked', report: 'Report', edit: 'Edit', remove: 'Delete', hide: 'Hide', unhide: 'Unhide', pin: 'Pin', unpin: 'Unpin', banUser: 'Block author',
+    commentPlaceholder: 'Leave a comment', commentSubmit: 'Comment', commentLogin: 'Sign in to comment.', commentDeleted: 'This comment was deleted.', noComments: 'No comments yet.',
+    nickTitle: 'Choose your adventurer name', nickIntro: 'Pick the name shown on the board. 2 to 12 characters, no spaces. It cannot be changed later.', nick: 'Adventurer name',
+    agree: 'I have read and agree to the board guide.', seeRules: 'Read the board guide', start: 'Start',
+    rulesTitle: 'Board guide', rulesClose: 'OK',
+    rules: [
+      'Be respectful. Insults, harassment and discriminatory language will be hidden.',
+      'No spam, ads, illegal content, sexual content, or other people’s personal data or work without permission.',
+      'Do not post personal information such as accounts, passwords or payment details.',
+      'Posts and comments that break the rules may be hidden or deleted without notice. Repeated cases lead to a writing block.',
+      'To run the board we store the account identifier from Google sign-in, your adventurer name, and your posts, comments and images. We do not store your email address. To have them deleted, send us a letter.'
+    ],
+    confirmDelete: 'Delete this post? This cannot be undone.', confirmDeleteComment: 'Delete this comment?', confirmHide: 'Hide this post? Only staff will see it.',
+    reportTitle: 'Report', reportIntro: 'Tell us what is wrong. Staff will review it.', reportDone: 'Report received. Thank you.',
+    banTitle: 'Block author', banIntro: 'A blocked user cannot write posts or comments. Enter the reason.', banDone: 'Blocked.', reason: 'Reason', ok: 'OK',
+    posted: 'Your post is up.', saved: 'Saved.', deleted: 'Deleted.', done: 'Done.',
+    adminReports: 'Reports', adminHidden: 'Hidden posts', adminBanned: 'Blocked users', noReports: 'No reports to review.', noHidden: 'No hidden posts.', noBanned: 'No blocked users.',
+    reportBy: 'Reported by', target: 'Target', openPost: 'Open post', closeReport: 'Mark done', unban: 'Unblock',
+    notFound: 'Post not found. It was deleted or hidden.', offTitle: 'The adventurer board is getting ready', offBody: 'We are preparing to open the board. News will be posted as a notice on the agency board.',
+    demo: 'Preview mode: these posts are examples stored only in this browser.', demoAdmin: 'View as staff', demoReset: 'Reset examples', bannedNote: 'This account cannot write. Please use the letter on the agency board to contact us.',
+    errors: {
+      login: 'Please sign in.', 'nick-needed': 'Choose your adventurer name first.', banned: 'This account cannot write.', denied: 'Not allowed, or you wrote too quickly. Try again in a moment.',
+      network: 'Connection problem. Try again in a moment.', popup: 'The sign-in window was blocked. Allow pop-ups and try again.',
+      'nick-format': 'Use 2 to 12 characters with no spaces.', 'nick-reserved': 'Names that look like staff cannot be used.', 'nick-taken': 'That name is already taken.',
+      'image-type': 'Only JPG, PNG, WebP and GIF images can be added.', 'image-size': 'The image is too large. Choose a smaller one.', 'image-count': 'You can add up to 4 images.', empty: 'Enter a title and text.'
+    }
+  },
+  ja: {
+    pageTitle: '冒険者掲示板 · HeroAgency', description: 'HeroAgencyの冒険者が語り合う掲示板です。',
+    skip: '本文へ移動', back: '事務所の掲示板へ', languageLabel: '言語を選択', gameName: 'HeroAgency', board: '冒険者掲示板',
+    cats: { all: 'すべて', notice: 'お知らせ', free: '雑談', guide: '攻略・コツ', question: '質問', bug: '不具合・要望', show: '自慢・ファンアート' },
+    login: 'ログイン', loginGoogle: 'Googleアカウントでログイン', logout: 'ログアウト', account: 'マイ情報', myId: 'アカウント番号', copyId: '番号をコピー', copied: 'コピーしました。',
+    write: '書き込む', writeNotice: 'お知らせを書く', admin: '運営メニュー', list: '一覧へ', more: 'もっと見る', empty: 'まだ書き込みがありません。最初の書き込みをどうぞ。', loading: '読み込み中…',
+    pinned: '固定', staff: '運営', hiddenTag: '非表示', edited: '編集済み', hasImage: '画像あり', likes: 'いいね', comments: 'コメント',
+    title: 'タイトル', body: '内容', category: 'カテゴリ', images: '画像', imagesHint: '最大4枚。追加時に自動で縮小します。', addImage: '画像を選ぶ', removeImage: '画像を外す',
+    pinThis: '一覧の先頭に固定', submit: '掲示板に貼る', save: '変更を保存', cancel: 'キャンセル', editNoImages: '画像は変更できません。変更するには新しく書き込んでください。',
+    like: 'いいね', liked: 'いいね済み', report: '通報', edit: '編集', remove: '削除', hide: '非表示にする', unhide: '非表示を解除', pin: '固定', unpin: '固定を解除', banUser: '投稿者をブロック',
+    commentPlaceholder: 'コメントを書く', commentSubmit: 'コメントする', commentLogin: 'コメントするにはログインしてください。', commentDeleted: '削除されたコメントです。', noComments: 'まだコメントがありません。',
+    nickTitle: '冒険者名を決める', nickIntro: '掲示板で使う名前を決めてください。2〜12文字、空白なし。後から変更できません。', nick: '冒険者名',
+    agree: '利用案内を読み、同意します。', seeRules: '利用案内を見る', start: 'はじめる',
+    rulesTitle: '掲示板の利用案内', rulesClose: 'OK',
+    rules: [
+      'お互いを尊重して書き込みましょう。暴言、中傷、差別的な表現は非表示になります。',
+      '連投、広告、違法な情報、わいせつな内容、他人の個人情報や著作物の無断掲載は禁止です。',
+      'アカウント、パスワード、決済情報などの個人情報は書き込まないでください。',
+      'ルールに反する書き込みは予告なく非表示・削除することがあり、繰り返す場合は書き込みを制限します。',
+      '掲示板の運営のため、Googleログインで受け取るアカウント識別番号、冒険者名、書き込み・コメント・画像を保存します。メールアドレスは保存しません。削除をご希望の場合はお問い合わせの手紙でお知らせください。'
+    ],
+    confirmDelete: 'この書き込みを削除しますか？元に戻せません。', confirmDeleteComment: 'このコメントを削除しますか？', confirmHide: 'この書き込みを非表示にしますか？運営だけが見られるようになります。',
+    reportTitle: '通報する', reportIntro: '問題点をお書きください。運営が確認します。', reportDone: '通報を受け付けました。ありがとうございます。',
+    banTitle: '投稿者をブロック', banIntro: 'ブロックすると、このユーザーは書き込みとコメントができなくなります。理由を入力してください。', banDone: 'ブロックしました。', reason: '理由', ok: 'OK',
+    posted: '書き込みました。', saved: '保存しました。', deleted: '削除しました。', done: '処理しました。',
+    adminReports: '通報一覧', adminHidden: '非表示の書き込み', adminBanned: 'ブロック中のユーザー', noReports: '確認する通報はありません。', noHidden: '非表示の書き込みはありません。', noBanned: 'ブロック中のユーザーはいません。',
+    reportBy: '通報者', target: '対象', openPost: '書き込みを見る', closeReport: '対応済みにする', unban: 'ブロック解除',
+    notFound: '書き込みが見つかりません。削除または非表示になっています。', offTitle: '冒険者掲示板は準備中です', offBody: '掲示板を開く準備をしています。お知らせは事務所の掲示板でお伝えします。',
+    demo: 'プレビューモード：これらはこのブラウザだけに保存される例です。', demoAdmin: '運営として見る', demoReset: '例をリセット', bannedNote: '書き込みが制限されたアカウントです。お問い合わせは事務所の掲示板の手紙をご利用ください。',
+    errors: {
+      login: 'ログインが必要です。', 'nick-needed': '先に冒険者名を決めてください。', banned: '書き込みが制限されたアカウントです。', denied: '権限がないか、連続して書き込みました。少し待ってからお試しください。',
+      network: '接続に問題があります。少し待ってからお試しください。', popup: 'ログイン画面がブロックされました。ポップアップを許可してもう一度お試しください。',
+      'nick-format': '空白なしの2〜12文字で入力してください。', 'nick-reserved': '運営と誤解される名前は使えません。', 'nick-taken': 'その名前はすでに使われています。',
+      'image-type': 'JPG、PNG、WebP、GIFの画像のみ追加できます。', 'image-size': '画像が大きすぎます。小さい画像を選んでください。', 'image-count': '画像は4枚まで追加できます。', empty: 'タイトルと内容を入力してください。'
+    }
+  },
+  'zh-TW': {
+    pageTitle: '冒險者留言板 · HeroAgency', description: 'HeroAgency冒險者交流的留言板。',
+    skip: '跳至主要內容', back: '返回事務所公告欄', languageLabel: '選擇語言', gameName: 'HeroAgency', board: '冒險者留言板',
+    cats: { all: '全部', notice: '公告', free: '閒聊', guide: '攻略與技巧', question: '提問', bug: '錯誤與建議', show: '分享與同人圖' },
+    login: '登入', loginGoogle: '使用Google帳號登入', logout: '登出', account: '我的資訊', myId: '我的帳號編號', copyId: '複製編號', copied: '已複製。',
+    write: '發文', writeNotice: '撰寫公告', admin: '管理選單', list: '返回列表', more: '顯示更多', empty: '這裡還沒有文章，來寫第一篇吧。', loading: '載入中…',
+    pinned: '置頂', staff: '管理員', hiddenTag: '已隱藏', edited: '已編輯', hasImage: '含圖片', likes: '推薦', comments: '留言',
+    title: '標題', body: '內容', category: '分類', images: '圖片', imagesHint: '最多4張，加入時會自動縮小。', addImage: '選擇圖片', removeImage: '移除圖片',
+    pinThis: '置頂於列表最上方', submit: '貼到留言板', save: '儲存修改', cancel: '取消', editNoImages: '圖片無法修改，如需更換請重新發文。',
+    like: '推薦', liked: '已推薦', report: '檢舉', edit: '編輯', remove: '刪除', hide: '隱藏', unhide: '取消隱藏', pin: '置頂', unpin: '取消置頂', banUser: '封鎖作者',
+    commentPlaceholder: '寫下留言', commentSubmit: '留言', commentLogin: '登入後即可留言。', commentDeleted: '此留言已刪除。', noComments: '還沒有留言。',
+    nickTitle: '設定冒險者名稱', nickIntro: '請設定在留言板上使用的名稱。2至12個字，不含空白。設定後無法更改。', nick: '冒險者名稱',
+    agree: '我已閱讀並同意使用須知。', seeRules: '查看使用須知', start: '開始',
+    rulesTitle: '留言板使用須知', rulesClose: '確定',
+    rules: [
+      '請互相尊重。辱罵、誹謗、歧視性言論將被隱藏。',
+      '請勿洗版、張貼廣告、違法資訊、色情內容，或未經許可張貼他人的個人資料與作品。',
+      '請勿在文章中寫下帳號、密碼、付款資訊等個人資料。',
+      '違規的文章與留言可能不經通知即被隱藏或刪除，屢次違規將限制發文。',
+      '為了營運留言板，我們會保存Google登入提供的帳號識別編號、冒險者名稱，以及您的文章、留言與圖片，不會保存電子郵件地址。如需刪除，請寫信告訴我們。'
+    ],
+    confirmDelete: '要刪除這篇文章嗎？刪除後無法復原。', confirmDeleteComment: '要刪除這則留言嗎？', confirmHide: '要隱藏這篇文章嗎？之後只有管理員看得到。',
+    reportTitle: '檢舉', reportIntro: '請寫下問題所在，管理員會確認。', reportDone: '已收到檢舉，謝謝您。',
+    banTitle: '封鎖作者', banIntro: '封鎖後，此使用者將無法發文與留言。請填寫原因。', banDone: '已封鎖。', reason: '原因', ok: '確定',
+    posted: '文章已貼上。', saved: '已儲存。', deleted: '已刪除。', done: '已處理。',
+    adminReports: '檢舉列表', adminHidden: '已隱藏的文章', adminBanned: '已封鎖的使用者', noReports: '沒有待處理的檢舉。', noHidden: '沒有已隱藏的文章。', noBanned: '沒有已封鎖的使用者。',
+    reportBy: '檢舉人', target: '對象', openPost: '查看文章', closeReport: '標記為已處理', unban: '解除封鎖',
+    notFound: '找不到文章，可能已被刪除或隱藏。', offTitle: '冒險者留言板準備中', offBody: '我們正在準備開放留言板，消息將在事務所公告欄公布。',
+    demo: '預覽模式：這些文章是只保存在此瀏覽器的範例。', demoAdmin: '以管理員身分檢視', demoReset: '重設範例', bannedNote: '此帳號已被限制發文。如需聯絡，請使用事務所公告欄的信件。',
+    errors: {
+      login: '請先登入。', 'nick-needed': '請先設定冒險者名稱。', banned: '此帳號已被限制發文。', denied: '沒有權限，或發文太頻繁。請稍後再試。',
+      network: '連線發生問題，請稍後再試。', popup: '登入視窗被封鎖，請允許彈出視窗後再試一次。',
+      'nick-format': '請輸入2至12個字，不含空白。', 'nick-reserved': '不能使用容易被誤認為管理員的名稱。', 'nick-taken': '這個名稱已被使用。',
+      'image-type': '只能加入JPG、PNG、WebP、GIF圖片。', 'image-size': '圖片太大，請選擇較小的圖片。', 'image-count': '最多可加入4張圖片。', empty: '請輸入標題與內容。'
+    }
+  }
+};

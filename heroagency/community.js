@@ -4,6 +4,7 @@
   const storageKey = 'playtstudio-language';
   const copy = {
     ko: {
+      forum: '모험가 게시판', forumIntro: '모험가들이 글과 그림을 올리고 이야기를 나누는 곳', forumGo: '게시판 가기 →',
       pageTitle: '용사 사무소 커뮤니티 · 플레이트스튜디오', description: '용사 사무소의 공지사항을 확인하고 문의를 남기는 게시판입니다.',
       skip: '본문 바로가기', home: '플레이트스튜디오 홈으로', languageLabel: '언어 선택', gameName: '용사 사무소', board: '사무소 게시판',
       notices: '공지사항', read: '쪽지 읽기', pinned: '중요', close: '닫기',
@@ -19,6 +20,7 @@
       captions: ['낡은 사무소를 물려받은 초보 용사', '몬스터를 사냥하며 성장하고', '지역을 지키는 보스에 도전!', '사무소를 방 하나씩 다시 일으키고', '6 대 6 결투장에서 실력을 겨뤄요', '모두가 함께 맞서는 월드 보스', '용사 사무소 · 개발 중']
     },
     en: {
+      forum: 'Adventurer Board', forumIntro: 'Where adventurers post, share pictures and talk', forumGo: 'Open the board →',
       pageTitle: 'HeroAgency Community · PlaytStudio', description: 'Read HeroAgency notices and send us your questions.',
       skip: 'Skip to content', home: 'Back to PlaytStudio', languageLabel: 'Choose language', gameName: 'HeroAgency', board: 'Agency Board',
       notices: 'Notices', read: 'Read note', pinned: 'Important', close: 'Close',
@@ -34,6 +36,7 @@
       captions: ['Inherit a run-down office', 'Hunt monsters and grow stronger', 'Challenge the region boss!', 'Rebuild the office room by room', 'Test your team in 6 vs 6 duels', 'Face the world boss together', 'HeroAgency · In development']
     },
     ja: {
+      forum: '冒険者掲示板', forumIntro: '冒険者が書き込みや画像を投稿して語り合う場所', forumGo: '掲示板へ →',
       pageTitle: 'HeroAgency コミュニティ · PlaytStudio', description: 'HeroAgencyのお知らせとお問い合わせの掲示板です。',
       skip: '本文へ移動', home: 'PlaytStudioホームへ', languageLabel: '言語を選択', gameName: 'HeroAgency', board: '事務所の掲示板',
       notices: 'お知らせ', read: 'メモを読む', pinned: '重要', close: '閉じる',
@@ -49,6 +52,7 @@
       captions: ['古びた事務所を受け継いだ新米勇者', 'モンスターを狩って成長し', '地域を守るボスに挑戦！', '事務所を一部屋ずつ建て直し', '6対6の決闘場で腕試し', 'みんなで挑むワールドボス', 'HeroAgency · 開発中']
     },
     'zh-TW': {
+      forum: '冒險者留言板', forumIntro: '冒險者發文、分享圖片、彼此交流的地方', forumGo: '前往留言板 →',
       pageTitle: 'HeroAgency 社群 · PlaytStudio', description: '查看HeroAgency公告並與我們聯絡的公告欄。',
       skip: '跳至主要內容', home: '返回PlaytStudio首頁', languageLabel: '選擇語言', gameName: 'HeroAgency', board: '事務所公告欄',
       notices: '公告', read: '閱讀紙條', pinned: '重要', close: '關閉',
@@ -151,6 +155,7 @@
     document.querySelectorAll('[data-text]').forEach((element) => { element.textContent = words[element.dataset.text]; });
     document.querySelectorAll('[data-label]').forEach((element) => { element.setAttribute('aria-label', words[element.dataset.label]); });
     document.querySelectorAll('[data-home]').forEach((element) => { element.href = `../?lang=${locale}#heroagency`; });
+    document.querySelectorAll('[data-forum]').forEach((element) => { element.href = `board/?lang=${locale}`; });
     words.types.forEach((label, index) => { form.elements.type.options[index].textContent = label; });
     status.textContent = '';
     if (dialog.open) dialog.close();

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1d120d">
+<title>모험가 게시판 · 용사 사무소</title>
+<meta name="description" content="용사 사무소 모험가들이 이야기를 나누는 게시판입니다.">
+<link rel="icon" type="image/jpeg" href="../../assets/heroagency-icon.jpg">
+<link rel="canonical" href="https://www.playtstudio.kr/heroagency/board/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PlaytStudio">
+<meta property="og:title" content="용사 사무소 모험가 게시판">
+<meta property="og:description" content="용사 사무소 모험가들이 이야기를 나누는 게시판입니다.">
+<meta property="og:url" content="https://www.playtstudio.kr/heroagency/board/">
+<meta property="og:image" content="https://www.playtstudio.kr/heroagency/art/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/DNFBitBitTTF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../community.css?v=20261218">
+<link rel="stylesheet" href="board.css?v=20261218">
+<script src="config.js?v=20261218"></script>
+<script type="module" src="board.js?v=20261218b"></script>
+</head>
+<body class="forum-page">
+<a class="skip-link" href="#main" data-text="skip">본문 바로가기</a>
+<header class="top-bar">
+<a class="home-link" href="../" data-back><span aria-hidden="true">←</span> <span data-text="back">사무소 게시판으로</span></a>
+<div class="top-tools">
+<button class="home-link" id="account-button" type="button" hidden></button>
+<select id="language-select" aria-label="언어 선택" data-label="languageLabel"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-TW" lang="zh-TW">繁體中文</option></select>
+</div>
+</header>
+<main id="main">
+<div class="masthead">
+<a class="logo-link" href="../" data-back><img class="game-logo" src="../art/logo.webp" alt="용사 사무소" width="560" height="510"></a>
+<h1 class="sign"><span class="sr-only" data-text="gameName">용사 사무소</span> <span data-text="board">모험가 게시판</span></h1>
+</div>
+<div class="board forum">
+<p id="demo-bar" class="demo-bar" hidden></p>
+<div id="view" aria-live="polite"><p class="forum-wait" data-text="loading">불러오는 중…</p></div>
+</div>
+</main>
+<footer><span>© 2026 PlaytStudio. All rights reserved.</span><button class="link-button" type="button" id="rules-link" data-text="rulesTitle">게시판 이용 안내</button><a href="../../policies/" data-text="policy">약관 및 정책</a></footer>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="dialog-paper sheet-paper" id="sheet-body"></div></dialog>
+<dialog id="viewer" class="viewer"><img id="viewer-image" alt=""></dialog>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<noscript><p class="no-script">게시판을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>
