@@ -57,6 +57,7 @@
     const storeUrl = new URL(storeLink.href);
     storeUrl.searchParams.set('hl', locale === 'zh-TW' ? 'zh_TW' : locale);
     storeLink.href = storeUrl.href;
+    document.querySelectorAll('[data-community-link]').forEach((link) => { link.href = `heroagency/?lang=${locale}`; });
     status.textContent = '';
     copyAttempt++;
     closeMenu();

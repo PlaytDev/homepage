@@ -24,8 +24,8 @@
 @media(max-width:720px){.game-card:nth-child(-n+2) .abyss-visual{aspect-ratio:2/1}}
 .witch-visual{object-fit:contain;object-position:center;background:#211331}
 @media(max-width:720px){.game-card .witch-visual{aspect-ratio:1942/809}}
-.tiny-visual{object-fit:contain;object-position:center;background:#dad4c5}
-@media(max-width:720px){.game-card .tiny-visual{aspect-ratio:2/1}}
+.heroagency-visual{object-fit:cover;object-position:center;background:#dad4c5}
+@media(max-width:720px){.game-card .heroagency-visual{aspect-ratio:1560/1080}}
 
 /* Match TinyKnight's original pixel font without synthetic bold or tight tracking. */
 body{font-synthesis:none}
@@ -116,3 +116,7 @@ html:lang(ja) .copy-status,html:lang(zh-TW) .copy-status{font-size:1rem}
 /* 서비스 종료한 게임(2026-12-08): 지난 작품으로 보이되 숨기지 않는다 */
 .game-status{display:flex;align-items:center;gap:10px;margin:20px 0 0;flex-wrap:wrap}.status-ended{font-size:.75rem;font-weight:600;color:#6f6a62;background:#efece4;border:1px solid #e2ddd1;border-radius:20px;padding:4px 11px;line-height:1.5}.game-credit-inline{font-size:.875rem;color:#898077}
 .status-dev{font-size:.75rem;font-weight:600;color:#2f6656;background:#e3f1ea;border:1px solid #cfe5da;border-radius:20px;padding:4px 11px;line-height:1.5}
+
+/* The HeroAgency artwork opens its community board. */
+.visual-link{display:block;overflow:hidden}.visual-link .game-visual{display:block;transition:transform .4s}.visual-link:hover .game-visual{transform:scale(1.04)}.visual-link:focus-visible{outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){.visual-link .game-visual{transition:none}}
